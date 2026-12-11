@@ -6,5 +6,6 @@
     "editor.insertSpaces": true,
     "editor.detectIndentation": false
   },
-  "intelephense.format.braces": "k&r"
+  "intelephense.format.braces": "k&r",
+  "phpNamespaceResolver.highlightNotImported": false
 }
