@@ -6,7 +6,7 @@ function isUrlActive(string $url): bool {
 
 function dd(array | string $value) {
   echo "<pre>";
-  var_dump($value);
+  print_r($value);
   echo "</pre>";
   die();
 }
