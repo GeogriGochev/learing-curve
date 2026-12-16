@@ -7,5 +7,6 @@ return [
   "/note" => "controllers/notes/show.php",
   "/note/create" => "controllers/notes/create.php",
   "/note/edit" => "controllers/notes/edit.php",
+  "/note/delete" => "controllers/notes/destroy.php",
   "/contact" => "controllers/contact.php",
 ];
