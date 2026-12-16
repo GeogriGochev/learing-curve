@@ -1,7 +1,7 @@
 <?php
 $heading = "Single Note";
 
-$config = require __DIR__ . "/../config.php";
+$config = require __DIR__ . "/../../config.php";
 $db = new Database($config['database']);
 
 // no login yet, so the user is fixed for now
@@ -22,5 +22,5 @@ $note = $db->query(
 authorize($note['user_id'] === 1);
 
 
-$view = "note.view.php";
-require __DIR__ . "/../views/partials/layout.php";
+$view = "notes/show.view.php";
+require __DIR__ . "/../../views/partials/layout.php";

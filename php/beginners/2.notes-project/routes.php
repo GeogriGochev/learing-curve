@@ -3,9 +3,9 @@
 return [
   "/" => "controllers/index.php",
   "/about" => "controllers/about.php",
-  "/notes" => "controllers/notes.php",
-  "/note" => "controllers/note.php",
-  "/note/create" => "controllers/note-create.php",
-  "/note/edit" => "controllers/note-edit.php",
+  "/notes" => "controllers/notes/index.php",
+  "/note" => "controllers/notes/show.php",
+  "/note/create" => "controllers/notes/create.php",
+  "/note/edit" => "controllers/notes/edit.php",
   "/contact" => "controllers/contact.php",
 ];

@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 
   if (empty($errors)) {
-    $config = require __DIR__ . "/../config.php";
+    $config = require __DIR__ . "/../../config.php";
     $db = new Database($config["database"]);
 
     // no login yet, so the user is fixed for now
@@ -28,5 +28,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 }
 
-$view = "note-create.view.php";
-require __DIR__ . "/../views/partials/layout.php";
+$view = "notes/create.view.php";
+require __DIR__ . "/../../views/partials/layout.php";

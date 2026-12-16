@@ -1,7 +1,7 @@
 <?php
 $heading = "My Notes";
 
-$config = require __DIR__ . "/../config.php";
+$config = require __DIR__ . "/../../config.php";
 $db = new Database($config['database']);
 
 // no login yet, so the user is fixed for now
@@ -14,5 +14,5 @@ $notes = $db->query(
 )->get();
 
 
-$view = "notes.view.php";
-require __DIR__ . "/../views/partials/layout.php";
+$view = "notes/index.view.php";
+require __DIR__ . "/../../views/partials/layout.php";

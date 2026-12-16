@@ -1,7 +1,7 @@
 <?php
 $heading = "Edit Note";
 
-$config = require __DIR__ . "/../config.php";
+$config = require __DIR__ . "/../../config.php";
 $db = new Database($config["database"]);
 
 // the form posts to this same URL, so the id stays in the query string
@@ -37,5 +37,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 }
 
-$view = "note-edit.view.php";
-require __DIR__ . "/../views/partials/layout.php";
+$view = "notes/edit.view.php";
+require __DIR__ . "/../../views/partials/layout.php";
