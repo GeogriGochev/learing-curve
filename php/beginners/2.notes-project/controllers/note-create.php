@@ -8,7 +8,7 @@ $body = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $body = trim($_POST["body"] ?? "");
 
-  if ($error = validator($body, 1, 1000)) {
+  if ($error = Validator::string($body, 1, 255)) {
     $errors["body"] = $error;
   }
 
