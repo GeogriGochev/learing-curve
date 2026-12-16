@@ -11,7 +11,7 @@ $userId = 1;
 $notes = $db->query(
   "select notes.id,notes.body, users.name from notes join users on users.id = notes.user_id where notes.user_id = :user_id",
   [":user_id" => $userId]
-)->fetchAll();
+)->get();
 
 
 $view = "notes.view.php";

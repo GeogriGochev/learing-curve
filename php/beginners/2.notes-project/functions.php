@@ -10,3 +10,9 @@ function dd(array | string $value) {
   echo "</pre>";
   die();
 }
+
+function authorize(bool $condition, $status = Response::HTTP_FORBIDDEN) {
+  if (!$condition) {
+    abort($status);
+  }
+}

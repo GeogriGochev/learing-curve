@@ -1,0 +1,32 @@
+<?php
+$heading = "Create a Note";
+
+$errors = [];
+$body = "";
+
+// the same URL shows the form (GET) and receives it (POST)
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $body = trim($_POST["body"] ?? "");
+
+  if ($error = validator($body, 1, 1000)) {
+    $errors["body"] = $error;
+  }
+
+  if (empty($errors)) {
+    $config = require __DIR__ . "/../config.php";
+    $db = new Database($config["database"]);
+
+    // no login yet, so the user is fixed for now
+    $db->query("insert into notes (user_id, body) values (:user_id, :body)", [
+      ":user_id" => 1,
+      ":body" => $body,
+    ]);
+
+    // redirect so a page refresh does not send the form again
+    header("Location: /notes");
+    die();
+  }
+}
+
+$view = "note-create.view.php";
+require __DIR__ . "/../views/partials/layout.php";

@@ -8,3 +8,7 @@
     </li>
   <?php endforeach; ?>
 </ul>
+
+<p class="mt-6">
+  <a href="/note/create" class="rounded-md bg-gray-800 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700">Create note</a>
+</p>

@@ -3,6 +3,7 @@
 class Database {
 
   public pdo $connection;
+  public PDOStatement $statement;
   public function __construct($config, $username = 'root', $password = '') {
 
 
@@ -16,10 +17,28 @@ class Database {
 
   public function query(string $query, array $params = []) {
 
-    $statement = $this->connection->prepare($query);
+    $this->statement = $this->connection->prepare($query);
 
-    $statement->execute($params);
+    $this->statement->execute($params);
 
-    return $statement;
+    return $this;
+  }
+
+  public function find() {
+    return $this->statement->fetch();
+  }
+
+  public function get() {
+    return $this->statement->fetchAll();
+  }
+
+  public function findOrFailure() {
+    $result = $this->find();
+
+    if (!$result) {
+      abort(Response::HTTP_NOT_FOUND);
+    }
+
+    return $result;
   }
 };
