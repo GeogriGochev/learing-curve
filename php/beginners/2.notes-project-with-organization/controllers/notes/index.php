@@ -1,8 +1,9 @@
 <?php
-$heading = "My Notes";
 
-$config = require __DIR__ . "/../../config.php";
-$db = new Database($config['database']);
+use Core\Database;
+
+$config = require base_path("config.php");
+$db = new Database($config["database"]);
 
 // no login yet, so the user is fixed for now
 $userId = 1;
@@ -13,6 +14,7 @@ $notes = $db->query(
   [":user_id" => $userId]
 )->get();
 
-
-$view = "notes/index.view.php";
-require __DIR__ . "/../../views/partials/layout.php";
+view("notes/index.view.php", [
+  "heading" => "My Notes",
+  "notes" => $notes,
+]);

@@ -1,8 +1,13 @@
 <?php
 
+namespace Core;
+
+use PDO;
+use PDOStatement;
+
 class Database {
 
-  public pdo $connection;
+  public PDO $connection;
   public PDOStatement $statement;
   public function __construct($config, $username = 'root', $password = '') {
 

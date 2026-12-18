@@ -1,5 +1,7 @@
 <?php
 
+namespace Core;
+
 // returns an error message, or null when the value is valid
 class Validator {
   public static function string(string $value, int $min = 1, int $max = PHP_INT_MAX): ?string {

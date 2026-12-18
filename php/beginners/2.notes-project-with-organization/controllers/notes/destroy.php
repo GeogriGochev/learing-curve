@@ -1,4 +1,8 @@
 <?php
+
+use Core\Database;
+use Core\Response;
+
 // deleting changes data, so only a POST (the form button) may do it
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
   abort(Response::HTTP_NOT_FOUND);
@@ -10,7 +14,7 @@ if (!$id) {
   abort(Response::HTTP_NOT_FOUND);
 }
 
-$config = require __DIR__ . "/../../config.php";
+$config = require base_path("config.php");
 $db = new Database($config["database"]);
 
 $note = $db->query("select * from notes where id = :id", [":id" => $id])->findOrFailure();

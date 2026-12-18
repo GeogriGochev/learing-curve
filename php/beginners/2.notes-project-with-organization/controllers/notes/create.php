@@ -1,5 +1,7 @@
 <?php
-$heading = "Create a Note";
+
+use Core\Database;
+use Core\Validator;
 
 $errors = [];
 $body = "";
@@ -13,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 
   if (empty($errors)) {
-    $config = require __DIR__ . "/../../config.php";
+    $config = require base_path("config.php");
     $db = new Database($config["database"]);
 
     // no login yet, so the user is fixed for now
@@ -28,5 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
 }
 
-$view = "notes/create.view.php";
-require __DIR__ . "/../../views/partials/layout.php";
+view("notes/create.view.php", [
+  "heading" => "Create a Note",
+  "errors" => $errors,
+  "body" => $body,
+]);
